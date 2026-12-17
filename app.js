@@ -85,6 +85,22 @@ function mostrarProductos(categoria = "Todos") {
             : "unavailable";
 
         tarjeta.innerHTML = `
+            <div class="christmas-lights-wrapper">
+                <div class="light-wire"></div>
+                <div class="lights-row">
+                    <span class="bulb red"></span>
+                    <span class="bulb green"></span>
+                    <span class="bulb yellow"></span>
+                    <span class="bulb blue"></span>
+                    <span class="bulb red"></span>
+                    <span class="bulb green"></span>
+                    <span class="bulb yellow"></span>
+                    <span class="bulb blue"></span>
+                    <span class="bulb red"></span>
+                    <span class="bulb green"></span>
+                </div>
+                <img src="assets/images/gorroNavidad.webp" class="santa-hat-img" alt="Gorro de Santa">
+            </div>
             <div class="product-image">
                 <img
                     src="${producto.imagen}"
