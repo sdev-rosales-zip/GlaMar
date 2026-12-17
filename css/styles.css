@@ -91,9 +91,10 @@ body {
 .product-card {
     background: white;
     border-radius: 12px;
-    overflow: hidden;
+    overflow: visible;
     box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     transition: transform 0.2s;
+    position: relative;
 }
 
 .product-card:hover {
@@ -105,6 +106,7 @@ body {
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background-color: #f4dce8;
+    border-radius: 12px 12px 0 0;
 }
 
 .product-image img {
@@ -216,4 +218,295 @@ body {
         font-size: 23px;
     }
 
+}
+/* AJUSTE A TU TARJETA ACTUAL */
+.product-card {
+    position: relative;
+    overflow: visible; /* Permite que el gorro y las luces sobresalgan */
+    margin-top: 15px;  /* Da espacio arriba para que no choque con la fila de arriba */
+}
+
+.product-image {
+    border-radius: 12px 12px 0 0; /* Mantiene la foto redondeada arriba */
+}
+
+/* GUIRNALDA DE LUCES EN LA TARJETA */
+.christmas-lights-wrapper {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Cable negro/rojo superior */
+.light-wire {
+    width: 100%;
+    height: 4px;
+    background: #c41e3a;
+    border-bottom: 2px solid #1f242d;
+    border-radius: 12px 12px 0 0;
+}
+
+.lights-row {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 8px;
+    margin-top: -1px;
+}
+
+/* Cada foquito */
+.bulb {
+    position: relative;
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    display: inline-block;
+    animation: parpadeo 1.4s infinite alternate;
+}
+
+/* Casquillo gris arriba de cada foco */
+.bulb::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 2px;
+    width: 6px;
+    height: 5px;
+    background: #445;
+    border-radius: 2px;
+}
+
+/* Colores y tiempos alternados para que prendan y apaguen desfasados */
+.bulb.red {
+    background: #ff4757;
+    box-shadow: 0 0 10px 3px rgba(255, 71, 87, 0.85);
+    animation-delay: 0s;
+}
+
+.bulb.green {
+    background: #2ed573;
+    box-shadow: 0 0 10px 3px rgba(46, 213, 115, 0.85);
+    animation-delay: 0.7s;
+}
+
+.bulb.yellow {
+    background: #eccc68;
+    box-shadow: 0 0 10px 3px rgba(236, 204, 104, 0.85);
+    animation-delay: 0.35s;
+}
+
+.bulb.blue {
+    background: #70a1ff;
+    box-shadow: 0 0 10px 3px rgba(112, 161, 255, 0.85);
+    animation-delay: 1.05s;
+}
+
+@keyframes parpadeo {
+    0% {
+        opacity: 0.35;
+        filter: brightness(0.8);
+    }
+    100% {
+        opacity: 1;
+        filter: brightness(1.3);
+    }
+}
+
+/* Gorrito en la esquina derecha */
+.santa-hat {
+    position: absolute;
+    top: -22px;
+    right: -10px;
+    font-size: 30px;
+    transform: rotate(22deg);
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+}
+
+/* Si usas imagen PNG en vez de emoji */
+.santa-hat-img {
+    position: absolute;
+    top: -22px;
+    right: -14px;
+    width: 48px;
+    height: auto;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+}
+
+/* SANTA Y RENOS CRUZANDO */
+.santa-crossing {
+    position: fixed;
+    top: 120px; /* Altura en la pantalla donde cruza */
+    left: -320px;
+    width: 240px; /* Tamaño del trineo con renos */
+    height: auto;
+    z-index: 9999;
+    pointer-events: none; /* No bloquea clics del menú */
+    animation: cruzarPantalla 12s linear infinite; /* Cambia 'infinite' por '1 forwards' para que pase solo una vez */
+}
+
+@keyframes cruzarPantalla {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+    25% {
+        transform: translateX(35vw) translateY(-15px);
+    }
+    50% {
+        transform: translateX(70vw) translateY(10px);
+    }
+    75% {
+        transform: translateX(105vw) translateY(-10px);
+    }
+    100% {
+        transform: translateX(calc(100vw + 400px)) translateY(0);
+    }
+}
+
+/* Ajuste para celular */
+@media (max-width: 480px) {
+    .santa-crossing {
+        width: 170px;
+        top: 90px;
+        animation-duration: 8s;
+    }
+}
+
+/* BANNER DE BIENVENIDA NAVIDEÑO */
+
+.christmas-banner {
+    position: relative;
+    background: linear-gradient(135deg, #e8c7e6 0%, #f5ecf6 100%);
+    border: 1.5px solid #d4af37; /* Borde dorado sutil */
+    border-radius: 16px;
+    padding: 40px 20px 30px;
+    margin: 15px auto 30px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(84, 38, 94, 0.08);
+    text-align: center;
+}
+
+/* Guirnalda de puntitos dorados arriba */
+.christmas-banner::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    right: 16px;
+    height: 8px;
+    background-image: radial-gradient(circle, #d4af37 3px, transparent 3.5px);
+    background-size: 28px 8px;
+    background-repeat: repeat-x;
+    opacity: 0.85;
+}
+
+/* Mismos colores del ejemplo */
+.festive-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 42px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.festive-title .text-navy {
+    color: #002b5c;
+}
+
+.festive-title .text-crimson {
+    color: #9e0b22;
+}
+
+.festive-subtitle {
+    color: #3a3f5c;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Adornos laterales en el fondo */
+.banner-decor {
+    position: absolute;
+    top: 18px;
+    display: flex;
+    gap: 18px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.left-decor {
+    left: 24px;
+}
+
+.right-decor {
+    right: 24px;
+}
+
+.ornament {
+    display: inline-block;
+    animation: balanceo 3s ease-in-out infinite alternate;
+    transform-origin: top center;
+}
+
+.ornament.star {
+    color: #d4af37;
+    font-size: 32px;
+    opacity: 0.7;
+    margin-top: 12px;
+}
+
+.ornament.flake {
+    color: #54265e;
+    font-size: 38px;
+    opacity: 0.28;
+    animation-delay: 0.8s;
+}
+
+@keyframes balanceo {
+    from { transform: rotate(-6deg); }
+    to   { transform: rotate(6deg); }
+}
+
+/* Ajuste para celular */
+@media (max-width: 480px) {
+    .festive-title {
+        font-size: 32px;
+    }
+    .festive-subtitle {
+        font-size: 14px;
+    }
+    .left-decor { left: 10px; }
+    .right-decor { right: 10px; }
+    .ornament.star { font-size: 22px; }
+    .ornament.flake { font-size: 26px; }
+}
+/* GORRITO EN EL TÍTULO PRINCIPAL */
+
+.title-with-hat {
+    position: relative;
+    display: inline-block; /* Hace que el contenedor mida exactamente lo que mide el texto */
+}
+
+.header-santa-hat {
+    position: absolute;
+    top: -18px;      /* Ajusta la altura si lo ves muy arriba o muy abajo */
+    right: -22px;    /* Lo coloca sobre la 's' final. Cámbialo por 'left: -22px;' si lo prefieres sobre la 'G' */
+    width: 44px;     /* Tamaño del gorrito */
+    height: auto;
+    transform: rotate(15deg); /* Ligera inclinación */
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+/* Ajuste para celular (el título es un poco más pequeño) */
+@media (max-width: 480px) {
+    .header-santa-hat {
+        width: 36px;
+        top: -14px;
+        right: -18px;
+    }
 }
